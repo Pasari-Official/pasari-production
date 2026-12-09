@@ -1,0 +1,16 @@
+"use client";
+import { Activity, ArrowUpRight, BarChart3, Boxes, Building2, CircleDollarSign, ClipboardList, FileSpreadsheet, FileText, LayoutDashboard, Package, RefreshCw, Settings, ShieldCheck, ShoppingBag, ShoppingCart, SlidersHorizontal, Tag, Truck, Users, Wallet, Warehouse } from "lucide-react";
+export type Item={label:string;group:string;icon:React.ElementType};
+export const nav:Item[]=[
+{group:"OVERVIEW",label:"Executive Dashboard",icon:LayoutDashboard},{group:"OVERVIEW",label:"Business Analytics",icon:BarChart3},{group:"OVERVIEW",label:"Activity Center",icon:Activity},
+{group:"COMMERCE",label:"Orders",icon:ShoppingCart},{group:"COMMERCE",label:"Quotations",icon:ClipboardList},{group:"COMMERCE",label:"B2B Checkout Simulator",icon:ShoppingCart},
+{group:"PRODUCTS",label:"Product Master",icon:Package},{group:"PRODUCTS",label:"Catalog Management",icon:ShoppingBag},
+{group:"PRICING CENTER",label:"Daily Price Update",icon:RefreshCw},{group:"PRICING CENTER",label:"Price Groups",icon:Tag},{group:"PRICING CENTER",label:"Contract Pricing",icon:FileSpreadsheet},{group:"PRICING CENTER",label:"Volume Discounts",icon:SlidersHorizontal},{group:"PRICING CENTER",label:"Price Approval",icon:ShieldCheck},
+{group:"CUSTOMERS",label:"All Customers",icon:Users},{group:"CUSTOMERS",label:"B2B Accounts",icon:Building2},
+{group:"INVENTORY & SUPPLY",label:"Stock Overview",icon:Boxes},{group:"INVENTORY & SUPPLY",label:"Warehouse",icon:Warehouse},{group:"INVENTORY & SUPPLY",label:"Suppliers & PO",icon:Truck},
+{group:"DELIVERY",label:"Delivery Management",icon:Truck},{group:"FINANCE",label:"Financial Overview",icon:Wallet},{group:"FINANCE",label:"Receivables",icon:CircleDollarSign},
+{group:"DOCUMENTS",label:"Document Center",icon:FileText},{group:"REPORTS",label:"Reports",icon:BarChart3},{group:"SYSTEM",label:"Users & Permissions",icon:ShieldCheck},{group:"SYSTEM",label:"Settings & Audit Logs",icon:Settings}];
+export const money=(n:number)=>"Rp "+n.toLocaleString("id-ID");
+export function Status({value}:{value:string}){const c=value.toLowerCase().includes("kritis")||value.toLowerCase().includes("menunggu")||value.toLowerCase().includes("perlu")?"warning":value.toLowerCase().includes("rendah")||value.toLowerCase().includes("diproses")?"info":value.toLowerCase().includes("aktif")||value.toLowerCase().includes("verifikasi")||value.toLowerCase().includes("selesai")||value.toLowerCase().includes("lunas")||value.toLowerCase().includes("diterima")?"success":"neutral";return <span className={`status ${c}`}><i/>{value}</span>}
+export function Title({title,desc,actions}:{title:string;desc:string;actions?:React.ReactNode}){return <div className="admin-page-title"><div><div className="eyebrow-admin">PASARI MANAGEMENT SYSTEM</div><h1>{title}</h1><p>{desc}</p></div><div className="page-actions">{actions}</div></div>}
+export function Metric({label,value,delta,icon:Icon,tone="green",note="dibanding periode sebelumnya"}:{label:string;value:string;delta?:string;icon:React.ElementType;tone?:string;note?:string}){return <div className="metric-card"><div className="metric-top"><span>{label}</span><span className={`metric-icon ${tone}`}><Icon size={18}/></span></div><strong>{value}</strong><div className="metric-foot">{delta&&<span className="metric-delta"><ArrowUpRight size={13}/>{delta}</span>}<span>{note}</span></div></div>}
