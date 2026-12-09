@@ -226,3 +226,8 @@ img{max-width:100%}
 .stock-note{display:block;margin-top:2px;font-size:.72rem;font-weight:700;color:#b45309}
 .stock-out{color:#b91c1c}
 .product-buy button:disabled,.detail-add:disabled{opacity:.45;cursor:not-allowed}
+
+/* Brand logo */
+.logo-img{display:block;height:40px;width:auto;object-fit:contain}
+.logo-img-footer{height:36px}
+@media(max-width:760px){.logo-img{height:32px}.logo-img-footer{height:30px}}

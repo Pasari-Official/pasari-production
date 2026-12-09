@@ -85,3 +85,4 @@
   .pasari-admin .access-table{min-width:800px}
   .pasari-admin .matrix-table{min-width:700px}
 }
+.pasari-admin .brand-mark-img{width:35px;height:35px;object-fit:contain;flex-shrink:0;display:block}
