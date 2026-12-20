@@ -3,7 +3,8 @@ export type AdminCustomer = { name: string; code: string; type: string; group: s
 export type AdminOrder = { id: string; customer: string; channel: string; date: string; total: number; status: string; pay: string };
 export type AdminPriceRule = { name: string; segment: string; basis: string; priority: number; period: string; status: string; validFrom?: string; validTo?: string };
 export type AdminVolumeRule = { sku: string; product: string; tiers: string; segment: string; status: string };
-export type AdminApproval = { id: string; title: string; scope: string; owner: string; ownerId: string; date: string; risk: string; status: string; kind: string; version: number; note?: string };
+export type AdminApproval = { id: string; title: string; scope: string; owner: string; ownerId: string; date: string; decidedAt?: string; risk: string; status: string; kind: string; version: number; note?: string; details?: string };
+export type AdminAuditLog = { id: number; at: string; actorRole: string; action: string; entity: string; entityId: string; detail: string };
 
 export type AdminData = {
   products: AdminProduct[];
@@ -14,6 +15,7 @@ export type AdminData = {
   priceRules: AdminPriceRule[];
   volumeRules: AdminVolumeRule[];
   approvals: AdminApproval[];
+  auditLogs?: AdminAuditLog[];
 };
 
 export type ActionResult<T = void> = { ok: true; data: T } | { ok: false; error: string };

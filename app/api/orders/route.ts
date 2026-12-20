@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { products as staticProducts } from "@/lib/data";
 import { allowsDemoMode, isInsforgeAdminConfigured } from "@/lib/insforge/config";
-import { getAdminClient } from "@/lib/insforge/server";
-import { SHIPPING_FEE, parseOrderInput, parseStockError, rateLimited } from "@/lib/orders";
+import { getAdminClient, getUserClient } from "@/lib/insforge/server";
+import { parseOrderInput, parseStockError, rateLimited } from "@/lib/orders";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
 
   const parsed = parseOrderInput(body);
   if (!parsed.ok) return json({ error: parsed.errors[0], errors: parsed.errors }, 422);
-  const { customer, delivery, payment, items } = parsed.value;
+  const { customer, delivery, payment, shippingFee, items } = parsed.value;
 
   if (!isInsforgeAdminConfigured()) {
     if (!allowsDemoMode()) return json({ error: "Layanan pemesanan belum tersedia." }, 503);
@@ -27,11 +27,26 @@ export async function POST(request: Request) {
     const lines = items.map((i) => { const p = staticProducts.find((x) => x.id === i.id); return p ? { id: p.id, name: p.name, unit: p.unit, unitPrice: p.price, qty: i.qty, lineTotal: p.price * i.qty } : null; });
     if (lines.some((l) => !l)) return json({ error: "Produk tidak tersedia." }, 422);
     const subtotal = lines.reduce((s, l) => s + l!.lineTotal, 0);
-    return json({ demo: true, ref: `PSR-DEMO-${Date.now().toString().slice(-7)}`, subtotal, shippingFee: SHIPPING_FEE, total: subtotal + SHIPPING_FEE, items: lines });
+    return json({ demo: true, ref: `PSR-DEMO-${Date.now().toString().slice(-7)}`, subtotal, shippingFee, total: subtotal + shippingFee, items: lines });
+  }
+
+  const userClient = await getUserClient();
+  const { data: authData, error: authError } = await userClient.auth.getCurrentUser();
+  const authUser = authData?.user;
+  if (authError || !authUser) {
+    return json(
+      { error: "Silakan masuk ke akun PASARI sebelum melakukan pembayaran.", code: "unauthenticated" },
+      401,
+    );
   }
 
   const { data, error } = await getAdminClient().database.rpc("create_store_order", {
-    p_customer: customer, p_delivery: delivery, p_payment: payment, p_items: items, p_shipping_fee: SHIPPING_FEE,
+    p_customer: customer,
+    p_delivery: delivery,
+    p_payment: payment,
+    p_items: items,
+    p_shipping_fee: shippingFee,
+    p_user_id: authUser.id,
   });
   if (error) {
     // Stock shortage: 409 with the product and what is left, so the cart can be corrected automatically.

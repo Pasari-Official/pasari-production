@@ -1,7 +1,7 @@
 import type { AdminData } from "./admin-types";
 import { getUserClient } from "@/lib/insforge/server";
-import { mapAdminProduct, mapApproval, mapCustomer, mapPriceRule, mapVolumeRule, mergeOrders,
-  type ApprovalRow, type CustomerRow, type PriceRuleRow, type ProductRow, type SalesOrderRow, type StoreOrderRow, type VolumeRuleRow } from "./admin-mappers.ts";
+import { mapAdminProduct, mapApproval, mapAuditLog, mapCustomer, mapPriceRule, mapVolumeRule, mergeOrders,
+  type ApprovalRow, type AuditLogRow, type CustomerRow, type PriceRuleRow, type ProductRow, type SalesOrderRow, type StoreOrderRow, type VolumeRuleRow } from "./admin-mappers.ts";
 
 /**
  * Loads everything the admin UI needs with the signed-in staff member's own token.
@@ -9,16 +9,17 @@ import { mapAdminProduct, mapApproval, mapCustomer, mapPriceRule, mapVolumeRule,
  */
 export async function loadAdminData(): Promise<AdminData> {
   const db = (await getUserClient()).database;
-  const [products, customers, published, rules, volume, contracts, approvals, storeOrders, salesOrders] = await Promise.all([
+  const [products, customers, published, rules, volume, contracts, approvals, storeOrders, salesOrders, auditLogs] = await Promise.all([
     db.from("products").select("sku, name, unit, price, categories(name), product_internal(cost, wholesale_price, stock, min_stock)").order("sku"),
     db.from("customers").select("name, code, type, price_group, orders_count, receivable, status").order("code", { ascending: false }),
     db.from("published_prices").select("sku, price"),
     db.from("price_rules").select("name, segment, basis, priority, valid_from, valid_to, status").order("priority"),
     db.from("volume_rules").select("sku, tiers, segment, status").order("id"),
     db.from("contract_prices").select("sku, price, customers(name)"),
-    db.from("price_change_requests").select("id, kind, title, scope, risk, status, submitted_by, submitted_by_name, submitted_at, version, decision_note").order("submitted_at", { ascending: false }).limit(60),
+    db.from("price_change_requests").select("id, kind, title, scope, risk, status, submitted_by, submitted_by_name, submitted_at, decided_at, version, decision_note, payload").order("submitted_at", { ascending: false }).limit(60),
     db.from("store_orders").select("ref, customer_name, created_at, total, status, payment_method").order("created_at", { ascending: false }).limit(50),
     db.from("sales_orders").select("id, confirmed_at, subtotal, status, customers(name, type)").order("confirmed_at", { ascending: false }).limit(50),
+    db.from("audit_logs").select("id, at, actor_role, action, entity, entity_id, detail").order("at", { ascending: false }).limit(60),
   ]);
   for (const r of [products, customers, published, rules, volume, contracts, approvals, storeOrders, salesOrders]) if (r.error) throw new Error(`Gagal memuat data admin: ${r.error.message}`);
 
@@ -34,5 +35,6 @@ export async function loadAdminData(): Promise<AdminData> {
     priceRules: (rules.data as unknown as PriceRuleRow[]).map(mapPriceRule),
     volumeRules: (volume.data as unknown as VolumeRuleRow[]).map((r) => mapVolumeRule(r, names)),
     approvals: (approvals.data as unknown as ApprovalRow[]).map(mapApproval),
+    auditLogs: auditLogs.error ? [] : (auditLogs.data as unknown as AuditLogRow[]).map(mapAuditLog),
   };
 }

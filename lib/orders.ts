@@ -1,4 +1,5 @@
 import { getAvailableSlots, isValidOptionalEmail, isValidWhatsApp, SHIPPING_FEE, type DeliveryType } from "./checkout-utils.ts";
+import { PICKUP_LOCATIONS, type PickupLocationId } from "./delivery-location.ts";
 
 export { SHIPPING_FEE };
 export const PAYMENT_METHODS = ["transfer", "qris", "ewallet", "cod"] as const;
@@ -8,6 +9,8 @@ export type ParsedOrder = {
   customer: { name: string; phone: string; email: string; province: string; city: string; district: string; village: string; postalCode: string; address: string; note: string };
   delivery: { type: DeliveryType; date: string; slot: string };
   payment: PaymentMethod;
+  shippingFee: number;
+  pickupLocationId: PickupLocationId | null;
   items: { id: number; qty: number }[];
 };
 
@@ -35,9 +38,20 @@ export function parseOrderInput(body: unknown, now: Date = jakartaNow()): { ok: 
   const c = (b.customer && typeof b.customer === "object" ? b.customer : {}) as Record<string, unknown>;
   const d = (b.delivery && typeof b.delivery === "object" ? b.delivery : {}) as Record<string, unknown>;
 
+  const rawPickup = typeof b.pickupLocationId === "string" ? b.pickupLocationId : "";
+  const pickupInfo = Object.prototype.hasOwnProperty.call(PICKUP_LOCATIONS, rawPickup)
+    ? PICKUP_LOCATIONS[rawPickup as PickupLocationId]
+    : null;
+  if (rawPickup && !pickupInfo) errors.push("Lokasi ambil sendiri tidak valid.");
+
   const name = str(c.name, 100), phoneRaw = str(c.phone, 30), email = str(c.email, 120);
-  const province = str(c.province, 80), city = str(c.city, 80), district = str(c.district, 80), village = str(c.village, 80);
-  const postalCode = str(c.postalCode, 5), address = str(c.address, 300), note = str(c.note, 300);
+  const province = pickupInfo ? pickupInfo.province : str(c.province, 80);
+  const city = pickupInfo ? pickupInfo.city : str(c.city, 80);
+  const district = pickupInfo ? pickupInfo.district : str(c.district, 80);
+  const village = pickupInfo ? pickupInfo.village : str(c.village, 80);
+  const postalCode = pickupInfo ? pickupInfo.postalCode : str(c.postalCode, 5);
+  const address = pickupInfo ? pickupInfo.address : str(c.address, 300);
+  const note = str(c.note, 300);
 
   if (name.length < 2 || name.length > 100) errors.push("Nama penerima harus 2–100 karakter.");
   if (!isValidWhatsApp(phoneRaw)) errors.push("Nomor WhatsApp tidak valid.");
@@ -70,7 +84,8 @@ export function parseOrderInput(body: unknown, now: Date = jakartaNow()): { ok: 
   }
 
   if (errors.length || !type || !payment) return { ok: false, errors: errors.length ? errors : ["Data pesanan tidak valid."] };
-  return { ok: true, value: { customer: { name, phone: normalizePhone(phoneRaw), email, province, city, district, village, postalCode, address, note }, delivery: { type, date, slot }, payment, items } };
+  const shippingFee = pickupInfo ? 0 : SHIPPING_FEE;
+  return { ok: true, value: { customer: { name, phone: normalizePhone(phoneRaw), email, province, city, district, village, postalCode, address, note }, delivery: { type, date, slot }, payment, shippingFee, pickupLocationId: pickupInfo?.id ?? null, items } };
 }
 
 /** The checkout function raises "…(tersisa N) [pid=ID;avail=N]" on a stock shortage; split it into UI-friendly parts. */

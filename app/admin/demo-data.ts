@@ -5,9 +5,9 @@ const approvals = [{id:"APR-0261",title:"Penyesuaian harga beras premium",scope:
 
 export const demoData: AdminData = {
   products: [
-{sku:"PAS-BRS-001",name:"Beras Premium Setra Ramos",cat:"Beras & Sembako",unit:"5 kg / pack",cost:66500,retail:74500,wholesale:71500,stock:284,status:"Aktif"},
+{sku:"PAS-BRS-001",name:"Beras Premium Setra Ramos",cat:"Sembako",unit:"5 kg / pack",cost:66500,retail:74500,wholesale:71500,stock:284,status:"Aktif"},
 {sku:"PAS-MNY-002",name:"Minyak Goreng Tropical",cat:"Minyak & Lemak",unit:"2 L / pouch",cost:31500,retail:35900,wholesale:34200,stock:96,status:"Aktif"},
-{sku:"PAS-GUL-003",name:"Gula Pasir Kristal Putih",cat:"Beras & Sembako",unit:"1 kg / pack",cost:15800,retail:17900,wholesale:16900,stock:42,status:"Stok rendah"},
+{sku:"PAS-GUL-003",name:"Gula Pasir Kristal Putih",cat:"Sembako",unit:"1 kg / pack",cost:15800,retail:17900,wholesale:16900,stock:42,status:"Stok rendah"},
 {sku:"PAS-TLR-004",name:"Telur Ayam Negeri",cat:"Telur & Dairy",unit:"1 kg",cost:26500,retail:29900,wholesale:28400,stock:18,status:"Stok kritis"},
 {sku:"PAS-TEP-005",name:"Tepung Terigu Serbaguna",cat:"Bahan Kue",unit:"1 kg / pack",cost:11200,retail:12900,wholesale:12100,stock:163,status:"Aktif"},
 {sku:"PAS-AIR-006",name:"Air Mineral 600 ml",cat:"Minuman",unit:"Dus / 24 botol",cost:38500,retail:43900,wholesale:41500,stock:8,status:"Stok kritis"}],

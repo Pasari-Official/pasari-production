@@ -12,9 +12,11 @@ interface SelectDropdownProps {
   value: string;
   onChange: (value: string) => void;
   options: SelectOption[];
-  ariaLabel: string;
+  ariaLabel?: string;
   icon?: ReactNode;
   className?: string;
+  disabled?: boolean;
+  placeholder?: string;
 }
 
 /** Custom accessible dropdown to replace native OS select popups. */
@@ -22,9 +24,11 @@ export function SelectDropdown({
   value,
   onChange,
   options,
-  ariaLabel,
+  ariaLabel = "Pilih opsi",
   icon,
   className = "",
+  disabled = false,
+  placeholder = "Pilih...",
 }: SelectDropdownProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -57,10 +61,11 @@ export function SelectDropdown({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={ariaLabel}
-        onClick={() => setOpen((prev) => !prev)}
+        disabled={disabled}
+        onClick={() => !disabled && setOpen((prev) => !prev)}
       >
         {icon && <span className="select-trigger-icon">{icon}</span>}
-        <span className="select-trigger-label">{active?.label}</span>
+        <span className="select-trigger-label">{active?.label ?? placeholder}</span>
         <ChevronDown size={16} className={`select-chevron ${open ? "is-open" : ""}`} />
       </button>
 

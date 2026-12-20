@@ -2,12 +2,27 @@ import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@insforge/sdk/ssr/middleware";
 import { isInsforgeConfigured } from "@/lib/insforge/config";
 
-// Keeps the staff session fresh (refresh-token rotation) before /admin renders.
+// Keeps sessions fresh (refresh-token rotation) and gates /checkout behind /portal login.
 export async function proxy(request: NextRequest) {
   const response = NextResponse.next({ request });
   if (!isInsforgeConfigured()) return response;
+
   await updateSession({ requestCookies: request.cookies, responseCookies: response.cookies });
+
+  if (request.nextUrl.pathname === "/checkout") {
+    const hasAccess = Boolean(request.cookies.get("insforge_access_token")?.value);
+    const hasRefresh = Boolean(request.cookies.get("insforge_refresh_token")?.value);
+    if (!hasAccess && !hasRefresh) {
+      const portalUrl = new URL("/portal", request.url);
+      portalUrl.searchParams.set("next", "/checkout");
+      portalUrl.searchParams.set("reason", "checkout");
+      return NextResponse.redirect(portalUrl);
+    }
+  }
+
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*", "/masuk"] };
+export const config = {
+  matcher: ["/admin/:path*", "/masuk", "/portal/:path*", "/akun/:path*", "/checkout", "/keranjang", "/pesanan"],
+};

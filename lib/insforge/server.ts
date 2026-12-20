@@ -27,8 +27,82 @@ export function getAdminClient() {
 }
 
 export type StaffSession = { userId: string; email: string; name: string; role: Role };
+export type CustomerSession = {
+  userId: string;
+  email: string;
+  fullName: string;
+  phone: string | null;
+  defaultProvince: string | null;
+  defaultCity: string | null;
+  defaultDistrict: string | null;
+  defaultVillage: string | null;
+  defaultPostalCode: string | null;
+  defaultAddress: string | null;
+};
 
 const ROLES: readonly Role[] = ["admin", "sales_manager", "sales_rep", "pricing_manager", "finance_manager", "viewer"];
+
+/** Resolves the signed-in customer AND their profile from customer_profiles (RLS-enforced). */
+export async function getCustomerSession(): Promise<CustomerSession | null> {
+  if (!isInsforgeConfigured()) return null;
+  const client = await getUserClient();
+  const { data, error } = await client.auth.getCurrentUser();
+  const user = data?.user;
+  if (error || !user || !user.email) return null;
+
+  const { data: rows } = await client.database
+    .from("customer_profiles")
+    .select(
+      "user_id, full_name, email, phone, default_province, default_city, default_district, default_village, default_postal_code, default_address",
+    )
+    .eq("user_id", user.id)
+    .limit(1);
+
+  if (rows && rows.length > 0) {
+    const r = rows[0] as {
+      user_id: string;
+      full_name: string;
+      email: string;
+      phone: string | null;
+      default_province: string | null;
+      default_city: string | null;
+      default_district: string | null;
+      default_village: string | null;
+      default_postal_code: string | null;
+      default_address: string | null;
+    };
+    return {
+      userId: r.user_id,
+      email: r.email,
+      fullName: r.full_name,
+      phone: r.phone,
+      defaultProvince: r.default_province,
+      defaultCity: r.default_city,
+      defaultDistrict: r.default_district,
+      defaultVillage: r.default_village,
+      defaultPostalCode: r.default_postal_code,
+      defaultAddress: r.default_address,
+    };
+  }
+
+  const fallbackName =
+    (typeof user.profile?.name === "string" && user.profile.name.trim()) ||
+    user.email.split("@")[0] ||
+    "Pelanggan PASARI";
+
+  return {
+    userId: user.id,
+    email: user.email,
+    fullName: fallbackName,
+    phone: null,
+    defaultProvince: null,
+    defaultCity: null,
+    defaultDistrict: null,
+    defaultVillage: null,
+    defaultPostalCode: null,
+    defaultAddress: null,
+  };
+}
 
 /** Resolves the signed-in user AND their active staff role from the database (never from client input). */
 export async function getStaffSession(): Promise<StaffSession | null> {
