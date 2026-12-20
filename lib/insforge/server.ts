@@ -85,6 +85,14 @@ export async function getCustomerSession(): Promise<CustomerSession | null> {
     };
   }
 
+  // Do not treat a staff-only admin session as a customer session unless they also registered a customer profile.
+  const { data: staffRows } = await client.database
+    .from("staff_profiles")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .limit(1);
+  if (staffRows && staffRows.length > 0) return null;
+
   const fallbackName =
     (typeof user.profile?.name === "string" && user.profile.name.trim()) ||
     user.email.split("@")[0] ||
