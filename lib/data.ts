@@ -6,8 +6,8 @@ export const categories: Category[] = [
  {name:"Daging",slug:"daging",icon:"🥩",count:"Jelajahi produk",description:"Pilihan daging segar: ikan, ayam, sapi, dan bebek."},
  {name:"Bumbu",slug:"bumbu",icon:"🌶️",count:"Jelajahi produk",description:"Bumbu kering dan bumbu basah lengkap untuk dapur."},
  {name:"Sembako",slug:"sembako",icon:"🌾",count:"Jelajahi produk",description:"Beras, minyak, gula, dan kebutuhan pokok dapur dalam satu tempat."},
- {name:"Telur & Susu",slug:"telur-susu",icon:"🥚",count:"Jelajahi produk",description:"Pelengkap nutrisi dan kebutuhan sarapan."},
- {name:"Frozen & Olahan",slug:"frozen-olahan",icon:"🧊",count:"Jelajahi produk",description:"Pilihan praktis untuk stok makanan di rumah."},
+ {name:"Protein",slug:"protein",icon:"🥚",count:"Jelajahi produk",description:"Telur, susu, dan pilihan sumber protein harian keluarga."},
+ {name:"Frozen",slug:"frozen",icon:"🧊",count:"Jelajahi produk",description:"Pilihan makanan beku praktis untuk stok di rumah."},
  {name:"Minuman",slug:"minuman",icon:"🥛",count:"Jelajahi produk",description:"Minuman dan kebutuhan pelengkap sehari-hari."},
 ];
 export const products:Product[] = [
@@ -16,12 +16,12 @@ export const products:Product[] = [
  {id:3,slug:"pisang-cavendish",name:"Pisang Cavendish",category:"Buah",unit:"Pack · 1 kg",price:26000,badge:"Favorit",emoji:"🍌",tone:"yellow",description:"Pisang manis dengan tekstur lembut, cocok untuk camilan dan bekal keluarga.",rating:4.9,sold:"2,1 rb",image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800&q=85"},
  {id:4,slug:"wortel-segar",name:"Wortel Segar",category:"Sayur",unit:"Pack · 500 g",price:12000,oldPrice:14000,badge:"Hemat",emoji:"🥕",tone:"orange",description:"Wortel segar dan renyah untuk sup, tumisan, dan MPASI.",rating:4.8,sold:"740",image:"https://images.unsplash.com/photo-1445282768818-728615cc910a?w=800&q=85"},
  {id:5,slug:"dada-ayam",name:"Fillet Dada Ayam",category:"Daging",unit:"Pack · 500 g",price:34500,badge:"Protein pilihan",emoji:"🍗",tone:"peach",description:"Fillet dada ayam praktis untuk berbagai menu rumahan. Disimpan dingin.",rating:4.9,sold:"530",image:"https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=800&q=85"},
- {id:6,slug:"telur-negeri",name:"Telur Ayam Negeri",category:"Telur & Susu",unit:"Pack · 10 butir",price:24500,emoji:"🥚",tone:"yellow",description:"Telur pilihan untuk kebutuhan protein harian keluarga.",rating:4.8,sold:"1,5 rb",image:"https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=800&q=85"},
+ {id:6,slug:"telur-negeri",name:"Telur Ayam Negeri",category:"Protein",unit:"Pack · 10 butir",price:24500,emoji:"🥚",tone:"yellow",description:"Telur pilihan untuk kebutuhan protein harian keluarga.",rating:4.8,sold:"1,5 rb",image:"https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=800&q=85"},
  {id:7,slug:"beras-premium",name:"Beras Premium",category:"Sembako",unit:"Karung · 5 kg",price:78500,badge:"Stok dapur",emoji:"🍚",tone:"cream",description:"Beras pilihan dengan bulir pulen untuk hidangan sehari-hari.",rating:4.9,sold:"920",image:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=85"},
  {id:8,slug:"cabai-merah",name:"Cabai Merah Keriting",category:"Bumbu",unit:"Pack · 250 g",price:18500,emoji:"🌶️",tone:"peach",description:"Cabai merah segar untuk sambal dan masakan bercita rasa kuat.",rating:4.7,sold:"680",image:"https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=800&q=85"},
  {id:9,slug:"jeruk-sunkist",name:"Jeruk Sunkist",category:"Buah",unit:"Pack · 1 kg",price:39000,badge:"Vitamin C",emoji:"🍊",tone:"orange",description:"Jeruk segar dengan rasa manis sedikit asam, cocok dinikmati kapan saja.",rating:4.8,sold:"410",image:"https://images.unsplash.com/photo-1547514701-42782101795e?w=800&q=85"},
  {id:10,slug:"ikan-kembung",name:"Ikan Kembung Segar",category:"Daging",unit:"Pack · 500 g",price:32000,emoji:"🐟",tone:"mint",description:"Ikan kembung pilihan untuk digoreng, dibakar, atau dimasak kuah.",rating:4.8,sold:"350",image:"https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=800&q=85"},
- {id:11,slug:"susu-uht",name:"Susu UHT Full Cream",category:"Telur & Susu",unit:"1 Liter",price:19800,emoji:"🥛",tone:"cream",description:"Susu UHT untuk sarapan dan pelengkap menu keluarga.",rating:4.9,sold:"1,1 rb",image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800&q=85"},
+ {id:11,slug:"susu-uht",name:"Susu UHT Full Cream",category:"Protein",unit:"1 Liter",price:19800,emoji:"🥛",tone:"cream",description:"Susu UHT untuk sarapan dan pelengkap menu keluarga.",rating:4.9,sold:"1,1 rb",image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800&q=85"},
  {id:12,slug:"bawang-merah",name:"Bawang Merah",category:"Bumbu",unit:"Pack · 500 g",price:22000,emoji:"🧅",tone:"peach",description:"Bawang merah pilihan untuk bumbu dasar masakan.",rating:4.8,sold:"610",image:"https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=800&q=85"},
 ];
 export const formatRupiah=(n:number)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
