@@ -7,7 +7,11 @@ export async function proxy(request: NextRequest) {
   const response = NextResponse.next({ request });
   if (!isInsforgeConfigured()) return response;
 
-  await updateSession({ requestCookies: request.cookies, responseCookies: response.cookies });
+  try {
+    await updateSession({ requestCookies: request.cookies, responseCookies: response.cookies });
+  } catch {
+    // Keep serving the page if InsForge auth gateway is temporarily unreachable.
+  }
 
   if (request.nextUrl.pathname === "/checkout") {
     const hasAccess = Boolean(request.cookies.get("insforge_access_token")?.value);

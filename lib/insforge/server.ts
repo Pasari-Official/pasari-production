@@ -45,86 +45,94 @@ const ROLES: readonly Role[] = ["admin", "sales_manager", "sales_rep", "pricing_
 /** Resolves the signed-in customer AND their profile from customer_profiles (RLS-enforced). */
 export async function getCustomerSession(): Promise<CustomerSession | null> {
   if (!isInsforgeConfigured()) return null;
-  const client = await getUserClient();
-  const { data, error } = await client.auth.getCurrentUser();
-  const user = data?.user;
-  if (error || !user || !user.email) return null;
+  try {
+    const client = await getUserClient();
+    const { data, error } = await client.auth.getCurrentUser();
+    const user = data?.user;
+    if (error || !user || !user.email) return null;
 
-  const { data: rows } = await client.database
-    .from("customer_profiles")
-    .select(
-      "user_id, full_name, email, phone, default_province, default_city, default_district, default_village, default_postal_code, default_address",
-    )
-    .eq("user_id", user.id)
-    .limit(1);
+    const { data: rows } = await client.database
+      .from("customer_profiles")
+      .select(
+        "user_id, full_name, email, phone, default_province, default_city, default_district, default_village, default_postal_code, default_address",
+      )
+      .eq("user_id", user.id)
+      .limit(1);
 
-  if (rows && rows.length > 0) {
-    const r = rows[0] as {
-      user_id: string;
-      full_name: string;
-      email: string;
-      phone: string | null;
-      default_province: string | null;
-      default_city: string | null;
-      default_district: string | null;
-      default_village: string | null;
-      default_postal_code: string | null;
-      default_address: string | null;
-    };
+    if (rows && rows.length > 0) {
+      const r = rows[0] as {
+        user_id: string;
+        full_name: string;
+        email: string;
+        phone: string | null;
+        default_province: string | null;
+        default_city: string | null;
+        default_district: string | null;
+        default_village: string | null;
+        default_postal_code: string | null;
+        default_address: string | null;
+      };
+      return {
+        userId: r.user_id,
+        email: r.email,
+        fullName: r.full_name,
+        phone: r.phone,
+        defaultProvince: r.default_province,
+        defaultCity: r.default_city,
+        defaultDistrict: r.default_district,
+        defaultVillage: r.default_village,
+        defaultPostalCode: r.default_postal_code,
+        defaultAddress: r.default_address,
+      };
+    }
+
+    // Do not treat a staff-only admin session as a customer session unless they also registered a customer profile.
+    const { data: staffRows } = await client.database
+      .from("staff_profiles")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .limit(1);
+    if (staffRows && staffRows.length > 0) return null;
+
+    const fallbackName =
+      (typeof user.profile?.name === "string" && user.profile.name.trim()) ||
+      user.email.split("@")[0] ||
+      "Pelanggan PASARI";
+
     return {
-      userId: r.user_id,
-      email: r.email,
-      fullName: r.full_name,
-      phone: r.phone,
-      defaultProvince: r.default_province,
-      defaultCity: r.default_city,
-      defaultDistrict: r.default_district,
-      defaultVillage: r.default_village,
-      defaultPostalCode: r.default_postal_code,
-      defaultAddress: r.default_address,
+      userId: user.id,
+      email: user.email,
+      fullName: fallbackName,
+      phone: null,
+      defaultProvince: null,
+      defaultCity: null,
+      defaultDistrict: null,
+      defaultVillage: null,
+      defaultPostalCode: null,
+      defaultAddress: null,
     };
+  } catch {
+    return null;
   }
-
-  // Do not treat a staff-only admin session as a customer session unless they also registered a customer profile.
-  const { data: staffRows } = await client.database
-    .from("staff_profiles")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .limit(1);
-  if (staffRows && staffRows.length > 0) return null;
-
-  const fallbackName =
-    (typeof user.profile?.name === "string" && user.profile.name.trim()) ||
-    user.email.split("@")[0] ||
-    "Pelanggan PASARI";
-
-  return {
-    userId: user.id,
-    email: user.email,
-    fullName: fallbackName,
-    phone: null,
-    defaultProvince: null,
-    defaultCity: null,
-    defaultDistrict: null,
-    defaultVillage: null,
-    defaultPostalCode: null,
-    defaultAddress: null,
-  };
 }
 
 /** Resolves the signed-in user AND their active staff role from the database (never from client input). */
 export async function getStaffSession(): Promise<StaffSession | null> {
   if (!isInsforgeConfigured()) return null;
-  const client = await getUserClient();
-  const { data, error } = await client.auth.getCurrentUser();
-  const user = data?.user;
-  if (error || !user) return null;
-  const { data: rows, error: dbError } = await client.database
-    .from("staff_profiles").select("role, full_name, email, status").eq("user_id", user.id).limit(1);
-  if (dbError || !rows?.length) return null;
-  const row = rows[0] as { role: string; full_name: string; email: string; status: string };
-  if (row.status !== "active" || !ROLES.includes(row.role as Role)) return null;
-  return { userId: user.id, email: row.email, name: row.full_name, role: row.role as Role };
+  try {
+    const client = await getUserClient();
+    const { data, error } = await client.auth.getCurrentUser();
+    const user = data?.user;
+    if (error || !user) return null;
+    const { data: rows, error: dbError } = await client.database
+      .from("staff_profiles").select("role, full_name, email, status").eq("user_id", user.id).limit(1);
+    if (dbError || !rows?.length) return null;
+    const row = rows[0] as { role: string; full_name: string; email: string; status: string };
+    if (row.status !== "active" || !ROLES.includes(row.role as Role)) return null;
+    return { userId: user.id, email: row.email, name: row.full_name, role: row.role as Role };
+  } catch {
+    return null;
+  }
 }
 
 export class AuthError extends Error {
