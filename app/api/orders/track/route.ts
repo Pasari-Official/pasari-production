@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { isInsforgeAdminConfigured } from "@/lib/insforge/config";
-import { getAdminClient } from "@/lib/insforge/server";
+import { isDbConfigured } from "@/lib/db/config";
+import { query } from "@/lib/db/pool";
 import { normalizePhone, rateLimited } from "@/lib/orders";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ const NOT_FOUND = "Pesanan tidak ditemukan. Periksa nomor pesanan dan nomor What
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(`track:${ip}`, 15)) return json({ error: "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." }, 429);
-  if (!isInsforgeAdminConfigured()) return json({ error: "Pelacakan pesanan belum tersedia." }, 503);
+  if (!isDbConfigured()) return json({ error: "Pelacakan pesanan belum tersedia." }, 503);
 
   let body: { ref?: unknown; phone?: unknown };
   try { body = await request.json(); } catch { return json({ error: "Format permintaan tidak valid." }, 400); }
@@ -19,11 +19,30 @@ export async function POST(request: Request) {
   const phone = typeof body.phone === "string" ? normalizePhone(body.phone) : "";
   if (!/^PSR-\d{4}-\d{4}-\d{3,}$/.test(ref) || !/^\+?[0-9]{8,15}$/.test(phone)) return json({ error: NOT_FOUND }, 404);
 
-  const { data, error } = await getAdminClient().database
-    .from("store_orders")
-    .select("ref, status, created_at, reserved_until, delivery_type, delivery_date, delivery_slot, payment_method, subtotal, shipping_fee, total, store_order_items(product_name, unit, unit_price, qty, line_total)")
-    .eq("ref", ref).eq("phone", phone).limit(1);
-  if (error) { console.error("[track] query failed", error.code); return json({ error: "Pelacakan belum dapat diproses." }, 500); }
-  if (!data?.length) return json({ error: NOT_FOUND }, 404);   // same answer for wrong ref and wrong phone
-  return json({ order: data[0] });
+  try {
+    const { rows } = await query(
+      `SELECT o.ref, o.status, o.created_at, o.reserved_until, o.delivery_type, o.delivery_date, o.delivery_slot,
+              o.payment_method, o.subtotal, o.shipping_fee, o.total,
+              COALESCE(
+                (SELECT json_agg(json_build_object(
+                  'product_name', i.product_name,
+                  'unit', i.unit,
+                  'unit_price', i.unit_price,
+                  'qty', i.qty,
+                  'line_total', i.line_total
+                )) FROM public.store_order_items i WHERE i.order_id = o.id),
+                '[]'::json
+              ) AS store_order_items
+       FROM public.store_orders o
+       WHERE o.ref = $1 AND o.phone = $2
+       LIMIT 1`,
+      [ref, phone]
+    );
+    if (!rows.length) return json({ error: NOT_FOUND }, 404);
+    return json({ order: rows[0] });
+  } catch (err) {
+    const pgErr = err as { code?: string };
+    console.error("[track] query failed", pgErr.code);
+    return json({ error: "Pelacakan belum dapat diproses." }, 500);
+  }
 }

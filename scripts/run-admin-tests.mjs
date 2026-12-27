@@ -10,7 +10,7 @@ const tests = ["commerce-workflow", "security-workflow", "rbac", "user-managemen
 
 rmSync(out, { recursive: true, force: true });
 try {
-  execFileSync("npx", ["tsc", ...modules, "--target", "ES2022", "--module", "commonjs", "--outDir", out, "--strict", "--skipLibCheck"], { stdio: "inherit" });
+  execFileSync("npx", ["tsc", ...modules, "--target", "ES2022", "--module", "commonjs", "--outDir", out, "--strict", "--skipLibCheck"], { stdio: "inherit", shell: process.platform === "win32" });
   mkdirSync(out, { recursive: true });
   writeFileSync(`${out}/package.json`, JSON.stringify({ type: "commonjs" }));
   execFileSync("node", ["--test", ...tests], { stdio: "inherit" });

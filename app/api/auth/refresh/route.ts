@@ -1,3 +1,7 @@
-import { createRefreshAuthRouter } from "@insforge/sdk/ssr";
+import { NextResponse } from "next/server";
+
 export const dynamic = "force-dynamic";
-export const { POST } = createRefreshAuthRouter();
+
+export async function POST() {
+  return NextResponse.json({ ok: true });
+}
