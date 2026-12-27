@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useBusiness } from "@/components/business/BusinessProvider";
+import { SelectDropdown } from "@/components/SelectDropdown";
 import type { BusinessRole } from "@/lib/business/types";
 import { ROLE_LABELS } from "@/lib/data-access/business";
 
@@ -128,20 +129,15 @@ export function BusinessShell({ children }: { children: ReactNode }) {
 
           <div className="biz-controls">
             {businesses.length > 0 && (
-              <label className="biz-select-wrap">
+              <div className="biz-select-wrap">
                 <span>Usaha</span>
-                <select
-                  aria-label="Pilih usaha"
+                <SelectDropdown
+                  ariaLabel="Pilih usaha"
                   value={activeBusiness?.id ?? ""}
-                  onChange={(e) => setActiveBusinessId(e.target.value)}
-                >
-                  {businesses.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  onChange={setActiveBusinessId}
+                  options={businesses.map((b) => ({ value: b.id, label: b.name }))}
+                />
+              </div>
             )}
 
             <div className="biz-role-switcher" role="group" aria-label="Ganti peran B2B">
