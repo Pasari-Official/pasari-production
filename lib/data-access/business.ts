@@ -2,7 +2,7 @@ import type {
   Business,
   BusinessDashboardSummary,
   BusinessRole,
-} from "@/lib/business/types";
+} from "../business/types.ts";
 import {
   MOCK_APPROVALS,
   MOCK_BRANCHES,
@@ -13,7 +13,7 @@ import {
   MOCK_NOTIFICATIONS,
   MOCK_ORDERS,
   MOCK_SHOPPING_LISTS,
-} from "@/lib/mock-data/business";
+} from "../mock-data/business.ts";
 
 const USE_MOCK = true;
 
@@ -102,12 +102,12 @@ export async function getBusinessDashboardSummary(
   };
 }
 
-import { products as baseProducts } from "@/lib/data";
+import { products as baseProducts } from "../data.ts";
 import type {
   BusinessProduct,
   Order,
   OrderItem,
-} from "@/lib/business/types";
+} from "../business/types.ts";
 
 export function resolveBusinessUnitPrice(
   product: BusinessProduct,
