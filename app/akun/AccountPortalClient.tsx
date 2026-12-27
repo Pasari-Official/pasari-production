@@ -3,6 +3,8 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeftRight,
+  Building2,
   CheckCircle2,
   ClipboardList,
   Headset,
@@ -167,6 +169,11 @@ export function AccountPortalClient({
           )}
 
           <div className="account-quick-links">
+            <Link href="/business" className="account-business-switch">
+              <Building2 size={16} />
+              <span>Beralih ke Mode Bisnis (PASARI Business)</span>
+              <ArrowLeftRight size={14} style={{ marginLeft: "auto" }} />
+            </Link>
             <Link href="/keranjang">
               <ShoppingBasket size={16} />
               <span>Keranjang belanja</span>
