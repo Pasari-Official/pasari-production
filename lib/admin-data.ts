@@ -1,40 +1,77 @@
 import type { AdminData } from "./admin-types";
-import { getUserClient } from "@/lib/insforge/server";
-import { mapAdminProduct, mapApproval, mapAuditLog, mapCustomer, mapPriceRule, mapVolumeRule, mergeOrders,
-  type ApprovalRow, type AuditLogRow, type CustomerRow, type PriceRuleRow, type ProductRow, type SalesOrderRow, type StoreOrderRow, type VolumeRuleRow } from "./admin-mappers.ts";
+import { query } from "@/lib/db/pool";
+import {
+  mapAdminProduct,
+  mapApproval,
+  mapCustomer,
+  mapPriceRule,
+  mapVolumeRule,
+  mergeOrders,
+  type ApprovalRow,
+  type CustomerRow,
+  type PriceRuleRow,
+  type ProductRow,
+  type SalesOrderRow,
+  type StoreOrderRow,
+  type VolumeRuleRow,
+} from "./admin-mappers.ts";
 
-/**
- * Loads everything the admin UI needs with the signed-in staff member's own token.
- * Row-level security therefore decides what each role can see; an empty list can mean "not permitted".
- */
+/** Loads everything the admin UI needs directly from Postgres. */
 export async function loadAdminData(): Promise<AdminData> {
-  const db = (await getUserClient()).database;
-  const [products, customers, published, rules, volume, contracts, approvals, storeOrders, salesOrders, auditLogs] = await Promise.all([
-    db.from("products").select("sku, name, unit, price, categories(name), product_internal(cost, wholesale_price, stock, min_stock)").order("sku"),
-    db.from("customers").select("name, code, type, price_group, orders_count, receivable, status").order("code", { ascending: false }),
-    db.from("published_prices").select("sku, price"),
-    db.from("price_rules").select("name, segment, basis, priority, valid_from, valid_to, status").order("priority"),
-    db.from("volume_rules").select("sku, tiers, segment, status").order("id"),
-    db.from("contract_prices").select("sku, price, customers(name)"),
-    db.from("price_change_requests").select("id, kind, title, scope, risk, status, submitted_by, submitted_by_name, submitted_at, decided_at, version, decision_note, payload").order("submitted_at", { ascending: false }).limit(60),
-    db.from("store_orders").select("ref, customer_name, created_at, total, status, payment_method").order("created_at", { ascending: false }).limit(50),
-    db.from("sales_orders").select("id, confirmed_at, subtotal, status, customers(name, type)").order("confirmed_at", { ascending: false }).limit(50),
-    db.from("audit_logs").select("id, at, actor_role, action, entity, entity_id, detail").order("at", { ascending: false }).limit(60),
+  const [products, customers, published, rules, volume, contracts, approvals, storeOrders, salesOrders] = await Promise.all([
+    query<ProductRow>(
+      `SELECT p.sku, p.name, p.unit, p.price,
+              json_build_object('name', c.name) AS categories,
+              json_build_object('cost', pi.cost, 'wholesale_price', pi.wholesale_price, 'stock', pi.stock, 'min_stock', pi.min_stock) AS product_internal
+       FROM public.products p
+       LEFT JOIN public.categories c ON c.id = p.category_id
+       LEFT JOIN public.product_internal pi ON pi.product_id = p.id
+       ORDER BY p.sku`
+    ),
+    query<CustomerRow>(
+      "SELECT name, code, type, price_group, orders_count, receivable, status FROM public.customers ORDER BY code DESC"
+    ),
+    query<{ sku: string; price: number }>("SELECT sku, price FROM public.published_prices"),
+    query<PriceRuleRow>(
+      "SELECT name, segment, basis, priority, valid_from, valid_to, status FROM public.price_rules ORDER BY priority"
+    ),
+    query<VolumeRuleRow>("SELECT sku, tiers, segment, status FROM public.volume_rules ORDER BY id"),
+    query<{ sku: string; price: number; customer_name: string | null }>(
+      `SELECT cp.sku, cp.price, c.name AS customer_name
+       FROM public.contract_prices cp
+       LEFT JOIN public.customers c ON c.id = cp.customer_id`
+    ),
+    query<ApprovalRow>(
+      `SELECT id, kind, title, scope, risk, status, submitted_by, submitted_by_name, submitted_at, version, decision_note
+       FROM public.price_change_requests
+       ORDER BY submitted_at DESC
+       LIMIT 60`
+    ),
+    query<StoreOrderRow>(
+      "SELECT ref, customer_name, created_at, total, status, payment_method FROM public.store_orders ORDER BY created_at DESC LIMIT 50"
+    ),
+    query<SalesOrderRow>(
+      `SELECT so.id, so.confirmed_at, so.subtotal, so.status,
+              json_build_object('name', c.name, 'type', c.type) AS customers
+       FROM public.sales_orders so
+       LEFT JOIN public.customers c ON c.id = so.customer_id
+       ORDER BY so.confirmed_at DESC
+       LIMIT 50`
+    ),
   ]);
-  for (const r of [products, customers, published, rules, volume, contracts, approvals, storeOrders, salesOrders]) if (r.error) throw new Error(`Gagal memuat data admin: ${r.error.message}`);
 
-  const adminProducts = (products.data as unknown as ProductRow[]).flatMap((r) => mapAdminProduct(r) ?? []);
+  const adminProducts = products.rows.flatMap((r) => mapAdminProduct(r) ?? []);
   const names = Object.fromEntries(adminProducts.map((p) => [p.sku, p.name]));
   return {
     products: adminProducts,
-    customers: (customers.data as unknown as CustomerRow[]).map(mapCustomer),
-    orders: mergeOrders(storeOrders.data as unknown as StoreOrderRow[], salesOrders.data as unknown as SalesOrderRow[]),
-    publishedPrices: Object.fromEntries((published.data as { sku: string; price: number }[]).map((r) => [r.sku, r.price])),
-    contractPrices: Object.fromEntries((contracts.data as unknown as { sku: string; price: number; customers: { name: string } | { name: string }[] | null }[])
-      .flatMap((r) => { const c = Array.isArray(r.customers) ? r.customers[0] : r.customers; return c ? [[`${c.name}|${r.sku}`, r.price]] : []; })),
-    priceRules: (rules.data as unknown as PriceRuleRow[]).map(mapPriceRule),
-    volumeRules: (volume.data as unknown as VolumeRuleRow[]).map((r) => mapVolumeRule(r, names)),
-    approvals: (approvals.data as unknown as ApprovalRow[]).map(mapApproval),
-    auditLogs: auditLogs.error ? [] : (auditLogs.data as unknown as AuditLogRow[]).map(mapAuditLog),
+    customers: customers.rows.map(mapCustomer),
+    orders: mergeOrders(storeOrders.rows, salesOrders.rows),
+    publishedPrices: Object.fromEntries(published.rows.map((r) => [r.sku, r.price])),
+    contractPrices: Object.fromEntries(
+      contracts.rows.flatMap((r) => (r.customer_name ? [[`${r.customer_name}|${r.sku}`, r.price]] : []))
+    ),
+    priceRules: rules.rows.map(mapPriceRule),
+    volumeRules: volume.rows.map((r) => mapVolumeRule(r, names)),
+    approvals: approvals.rows.map(mapApproval),
   };
 }
