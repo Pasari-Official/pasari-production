@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
-import { Crosshair, Search, Store, Warehouse, X } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Crosshair, Search, Store, Warehouse } from "lucide-react";
+import { BottomSheet } from "@/components/BottomSheet";
 import {
   PICKUP_LOCATIONS,
   PRESET_AREAS,
@@ -21,15 +22,6 @@ export function DeliveryLocationModal({ open, onClose, onSelect }: DeliveryLocat
   const [query, setQuery] = useState("");
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState("");
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -97,29 +89,13 @@ export function DeliveryLocationModal({ open, onClose, onSelect }: DeliveryLocat
     : [];
 
   return (
-    <div className="delivery-modal-backdrop" role="presentation" onClick={onClose}>
-      <div
-        className="delivery-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="delivery-modal-title"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="delivery-modal-head">
-          <h2 id="delivery-modal-title">Lokasi pengiriman</h2>
-          <button
-            type="button"
-            className="delivery-modal-close"
-            aria-label="Tutup"
-            onClick={onClose}
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        <p className="delivery-modal-desc">
-          Produk yang tampil menyesuaikan lokasi terdekat dari alamatmu, jadi semuanya bisa dikirim.
-        </p>
+    <BottomSheet
+      open={open}
+      onClose={onClose}
+      title="Lokasi pengiriman"
+      subtitle="Produk yang tampil menyesuaikan lokasi terdekat dari alamatmu, jadi semuanya bisa dikirim."
+      className="delivery-sheet"
+    >
 
         <button
           type="button"
@@ -204,7 +180,6 @@ export function DeliveryLocationModal({ open, onClose, onSelect }: DeliveryLocat
         </div>
 
         <p className="delivery-modal-foot">Produk yang tampil mengikuti lokasi yang dipilih.</p>
-      </div>
-    </div>
+    </BottomSheet>
   );
 }

@@ -6,7 +6,7 @@ const db = await freshDb();
 const rows = async (sql) => (await db.query(sql)).rows;
 
 test("migrations apply and seed loads", async () => {
-  assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 30);
+  assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 67);
   assert.equal((await rows("select count(*)::int n from public.categories"))[0].n, 11);
   assert.equal((await rows("select count(*)::int n from public.customers"))[0].n, 5);
   const seq = await rows("select nextval(pg_get_serial_sequence('public.products','id'))::int n");
@@ -15,7 +15,7 @@ test("migrations apply and seed loads", async () => {
 
 test("anon: sees only storefront catalog, no internal data, no writes", async () => {
   await as(db, "anon", null, async () => {
-    assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 24);
+    assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 61);
     assert.equal((await rows("select count(*)::int n from public.categories"))[0].n, 8);
     await rejects(db.query("select * from public.product_internal"), /permission denied/);
     await rejects(db.query("select * from public.customers"), /permission denied/);
@@ -27,7 +27,7 @@ test("anon: sees only storefront catalog, no internal data, no writes", async ()
 
 test("authenticated without staff profile sees storefront only (RLS yields no internal rows)", async () => {
   await as(db, "authenticated", IDS.nobody, async () => {
-    assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 24);
+    assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 61);
     assert.equal((await rows("select count(*)::int n from public.product_internal"))[0].n, 0);
     assert.equal((await rows("select count(*)::int n from public.customers"))[0].n, 0);
     assert.equal((await rows("select count(*)::int n from public.staff_profiles"))[0].n, 0);
@@ -36,8 +36,8 @@ test("authenticated without staff profile sees storefront only (RLS yields no in
 
 test("staff read access follows the permission matrix; staff cannot write", async () => {
   await as(db, "authenticated", IDS.viewer, async () => {
-    assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 30);
-    assert.equal((await rows("select count(*)::int n from public.product_internal"))[0].n, 30);
+    assert.equal((await rows("select count(*)::int n from public.products"))[0].n, 67);
+    assert.equal((await rows("select count(*)::int n from public.product_internal"))[0].n, 67);
     assert.equal((await rows("select count(*)::int n from public.audit_logs"))[0].n, 0); // no settings:manage
     await rejects(db.query("update public.customers set status = 'Nonaktif'"), /permission denied/);
     await rejects(db.query("insert into public.published_prices (sku, price) values ('PAS-BRS-001', 1)"), /permission denied/);

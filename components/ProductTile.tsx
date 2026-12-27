@@ -23,11 +23,6 @@ export function ProductTile({ product }: { product: Product }) {
     <article className="product-tile product-card-zero">
       <div className="product-card-visual">
         <Link href={`/produk/${product.slug}`} className={`product-art ${product.tone}`}>
-          {(product.badge || discountPct > 0) && (
-            <span className={`product-badge ${discountPct > 0 ? "is-promo" : ""}`}>
-              {discountPct > 0 ? `Hemat ${discountPct}%` : product.badge}
-            </span>
-          )}
           <Image
             src={product.image}
             alt={product.name}
