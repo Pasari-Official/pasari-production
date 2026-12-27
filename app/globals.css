@@ -1042,3 +1042,71 @@ img{max-width:100%}
   .logo-desktop{display:none}
   .logo-mobile-mark{display:block;height:28px;width:28px;object-fit:contain;filter:brightness(0) invert(1)}
 }
+
+/* PASARI Business Portal (/business/*) */
+.biz-shell{min-height:100vh;display:flex;flex-direction:column;background:#f6f8f5}
+.biz-topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e2e8e0}
+.biz-topbar-inner{width:min(1260px,calc(100% - 32px));min-height:64px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0}
+.biz-brand{display:inline-flex;align-items:center;gap:10px}
+.biz-badge{padding:3px 8px;border-radius:6px;background:var(--forest);color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.08em}
+.biz-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.biz-select-wrap{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5f6d61}
+.biz-select-wrap select{height:36px;padding:0 10px;border:1px solid #d5e0d3;border-radius:9px;background:#fff;color:var(--forest);font-size:12.5px;font-weight:700}
+.biz-role-switcher{display:inline-flex;padding:3px;border-radius:10px;background:#eef3ec;border:1px solid #dce5d8;gap:2px}
+.biz-role-switcher button{height:30px;padding:0 10px;border:0;border-radius:7px;background:transparent;font-size:12px;font-weight:700;color:#556357}
+.biz-role-switcher button.is-active{background:var(--forest);color:#fff}
+.biz-switch-b2c{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #d5e0d3;border-radius:9px;background:#fff;color:var(--forest);font-size:12px;font-weight:700}
+.biz-switch-b2c:hover{background:#edf5e9}
+.biz-body{width:min(1260px,calc(100% - 32px));margin:20px auto 48px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;flex:1}
+.biz-sidebar{position:sticky;top:84px;border:1px solid #e2e8e0;border-radius:16px;background:#fff;padding:14px}
+.biz-sidebar-role{padding:10px 12px;border-radius:10px;background:#f4f8f1;margin-bottom:10px}
+.biz-sidebar-role small{display:block;font-size:11px;color:#627064}
+.biz-sidebar-role strong{display:block;margin-top:2px;font-size:14px;color:var(--forest)}
+.biz-nav{display:grid;gap:4px}
+.biz-nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:#4a584c}
+.biz-nav-link:hover{background:#f4f8f1;color:var(--forest)}
+.biz-nav-link.is-active{background:var(--forest);color:#fff;font-weight:700}
+.biz-main{min-width:0}
+.biz-landing{border:1px solid #e2e8e0;border-radius:20px;background:#fff;padding:32px}
+.biz-landing-hero h1{margin:10px 0 0;font:800 clamp(26px,3.4vw,36px)/1.18 'Plus Jakarta Sans',Inter,sans-serif;color:var(--forest);letter-spacing:-.025em}
+.biz-landing-hero p{margin:12px 0 0;max-width:640px;font-size:14.5px;line-height:1.65;color:#556357}
+.biz-landing-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.biz-landing-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.biz-feature-card{padding:18px;border:1px solid #e6ece4;border-radius:14px;background:#fafcfa}
+.biz-feature-card svg{color:var(--green)}
+.biz-feature-card h3{margin:10px 0 6px;font:700 15px/1.3 'Plus Jakarta Sans',Inter,sans-serif;color:var(--forest)}
+.biz-feature-card p{margin:0;font-size:13px;line-height:1.55;color:#5f6d61}
+.biz-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.biz-page-head h1{margin:6px 0 0;font:800 clamp(22px,3vw,28px)/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:var(--forest)}
+.biz-page-head p{margin:6px 0 0;font-size:13px;color:#5f6d61}
+.biz-kpi-grid{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.biz-kpi-card{padding:16px;border:1px solid #e2e8e0;border-radius:14px;background:#fff}
+.biz-kpi-card small{display:block;font-size:12px;color:#627064}
+.biz-kpi-card strong{display:block;margin-top:6px;font:800 20px/1.15 'Plus Jakarta Sans',Inter,sans-serif;color:var(--forest)}
+.biz-kpi-card span{display:block;margin-top:4px;font-size:11.5px;color:#738075}
+.biz-dash-grid{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.biz-panel{padding:18px;border:1px solid #e2e8e0;border-radius:16px;background:#fff}
+.biz-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.biz-panel-head h2{margin:0;display:flex;align-items:center;gap:8px;font:800 15.5px/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:var(--forest)}
+.biz-panel-head h2 svg{color:var(--green)}
+.biz-panel-head a{font-size:12.5px;font-weight:700;color:var(--green)}
+.biz-list{display:grid;gap:10px}
+.biz-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #eaefea;border-radius:11px;background:#fafcfa}
+.biz-list-row b{display:block;font-size:13.5px;color:var(--forest)}
+.biz-list-row small{display:block;margin-top:2px;font-size:12px;color:#627064}
+.biz-list-right{text-align:right}
+.biz-list-right strong{display:block;font-size:13.5px;color:var(--forest)}
+.biz-status,.biz-pill{display:inline-block;margin-top:3px;padding:3px 8px;border-radius:999px;background:#eaf4e7;color:var(--forest);font-size:11px;font-weight:700}
+.biz-status.is-pending_approval{background:#fef3c7;color:#92400e}
+.biz-empty-note{margin:0;font-size:13px;color:#627064}
+.biz-mobile-nav{display:none}
+.account-business-switch{background:#f4f8f1;border:1px solid #d5e5ce}
+@media(max-width:900px){
+  .biz-body{grid-template-columns:1fr;margin-bottom:84px}
+  .biz-sidebar{display:none}
+  .biz-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .biz-dash-grid,.biz-landing-grid{grid-template-columns:1fr}
+  .biz-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(62px + env(safe-area-inset-bottom));padding:6px 4px env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e2e8e0;box-shadow:0 -6px 20px rgba(16,44,29,.08)}
+  .biz-mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;color:#5f6d61}
+  .biz-mobile-nav a.is-active{color:var(--forest);font-weight:800}
+}
