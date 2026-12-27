@@ -176,7 +176,15 @@ export function SiteHeader() {
               width={148}
               height={40}
               priority
-              className="logo-img"
+              className="logo-img logo-desktop"
+            />
+            <Image
+              src="/asset/pasari-mark.webp"
+              alt="PASARI"
+              width={32}
+              height={32}
+              priority
+              className="logo-img logo-mobile-mark"
             />
           </Link>
 
@@ -194,13 +202,15 @@ export function SiteHeader() {
             </button>
           )}
 
-          <Link
-            href="/bantuan"
+          <a
+            href="https://wa.me/6282299666540?text=Halo%20Admin%20PASARI%2C%20saya%20ingin%20bertanya%20mengenai%20produk%20atau%20pesanan%20saya."
+            target="_blank"
+            rel="noopener noreferrer"
             className="mobile-masthead-help"
-            aria-label="Bantuan & Chat CS"
+            aria-label="Chat WhatsApp CS PASARI"
           >
             <Headphones size={18} />
-          </Link>
+          </a>
 
           <div ref={desktopSearchRef} className="header-search-wrap">
             <form
