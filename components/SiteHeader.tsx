@@ -335,7 +335,9 @@ export function SiteHeader() {
               <Link href="/pesanan" className={active("/pesanan") ? "is-active" : ""}>
                 Pesanan
               </Link>
-              <Link href="/#bisnis">PASARI Business</Link>
+              <Link href="/business" className={active("/business") ? "is-active" : ""}>
+                PASARI Business
+              </Link>
               <div ref={catRef} className="desktop-cat-wrap">
                 <button
                   type="button"

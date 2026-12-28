@@ -4,8 +4,6 @@ import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  ChevronRight,
   Clock3,
   Leaf,
   PackageCheck,
@@ -54,51 +52,96 @@ export default async function Home() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <div className="home-intro-band">
-          <section className="hero container hero-v2">
+        <div className="home-intro-band home-intro-fresh">
+          <section className="hero container hero-v2 hero-fresh">
             <div className="hero-content">
-              <div className="eyebrow">
-                <i /> TOKO KEBUTUHAN HARIAN
-              </div>
-              <h1>Segar Setiap Hari</h1>
-              <p>untuk Keluarga</p>
+              <h1>
+                Segar Setiap Hari,
+                <br />
+                Untuk <em>Keluarga</em>
+              </h1>
+              <p className="hero-fresh-desc">
+                Dapatkan sayur, buah, daging, dan kebutuhan dapur harian langsung ke rumah Anda
+                dengan pengiriman same-day atau terjadwal.
+              </p>
               <div className="hero-buttons">
                 <Link className="btn btn-primary" href="/belanja">
-                  Belanja Sekarang <ChevronRight size={16} />
-                </Link>
-                <Link className="btn btn-quiet" href="/belanja">
-                  Jelajahi produk <ArrowUpRight size={16} />
+                  Belanja Sekarang <ArrowRight size={16} />
                 </Link>
               </div>
-              <div className="hero-proof">
-                <span>
-                  <CheckCircle2 size={16} /> Pilihan produk terkurasi
-                </span>
-                <span>
-                  <Truck size={16} /> Same-day &amp; terjadwal*
-                </span>
-              </div>
-              <small className="hero-disclaimer">
-                *Ketersediaan mengikuti area dan slot operasional.
-              </small>
             </div>
-            <div className="hero-photo">
+            <div className="hero-photo hero-fresh-photo">
               <Image
-                src="/asset/hero-produce.webp"
-                alt="Pilihan sayur, buah, dan protein segar PASARI"
+                src="/asset/hero-pasari-bag.webp"
+                alt="Tas belanja PASARI berisi sayur, buah, dan kebutuhan dapur segar"
                 width={1024}
-                height={538}
+                height={700}
                 priority
-                sizes="(max-width: 640px) 50vw, 45vw"
+                sizes="(max-width: 640px) 92vw, 48vw"
               />
-              <div className="hero-photo-card">
-                <span className="fresh-mark">✳</span>
-                <div>
-                  <b>Segar. Dekat.</b>
-                  <small>Untuk kebutuhan setiap hari.</small>
+            </div>
+          </section>
+
+          <section className="home-quick-strip container" aria-label="Kategori belanja">
+            <div className="quick-cat-grid">
+              {[
+                { slug: "sayur", label: "Sayur Segar", emoji: "🥬" },
+                { slug: "buah", label: "Buah Pilihan", emoji: "🍎" },
+                { slug: "daging", label: "Daging & Ikan", emoji: "🥩" },
+                { slug: "bumbu", label: "Bumbu Dapur", emoji: "🧄" },
+                { slug: "sembako", label: "Sembako", emoji: "🌾" },
+                { slug: "protein", label: "Protein & Telur", emoji: "🥚" },
+                { slug: "frozen", label: "Frozen Food", emoji: "🧊" },
+              ].map((item) => (
+                <Link key={item.slug} href={`/belanja?kategori=${item.slug}`} className="quick-cat-card">
+                  <span className="quick-cat-icon" aria-hidden="true">{item.emoji}</span>
+                  <span className="quick-cat-label">{item.label}</span>
+                </Link>
+              ))}
+              <Link href="/belanja" className="quick-cat-card quick-cat-all">
+                <span className="quick-cat-icon quick-cat-icon-all" aria-hidden="true">⊞</span>
+                <span className="quick-cat-label">Semua Kategori</span>
+              </Link>
+            </div>
+          </section>
+
+          <section className="home-promo-trio container" aria-label="Promo pilihan">
+            <div className="promo-trio-grid">
+              <div className="promo-trio-card promo-trio-green">
+                <div className="promo-trio-copy">
+                  <span className="promo-trio-tag">Promo Hari Ini</span>
+                  <h3>Hemat hingga 40%</h3>
+                  <p>Untuk produk pilihan</p>
+                  <Link href="/promo" className="promo-trio-btn promo-btn-green">
+                    Belanja Sekarang
+                  </Link>
                 </div>
+                <span className="promo-trio-art" aria-hidden="true">🥦</span>
               </div>
-              <div className="hero-photo-label">PILIHAN BAIK UNTUK MEJA MAKANMU</div>
+
+              <div className="promo-trio-card promo-trio-amber">
+                <div className="promo-trio-copy">
+                  <span className="promo-trio-tag">Jumat Segar</span>
+                  <h3>Diskon 20% Buah</h3>
+                  <p>Setiap hari Jumat</p>
+                  <Link href="/belanja?kategori=buah" className="promo-trio-btn promo-btn-amber">
+                    Belanja Sekarang
+                  </Link>
+                </div>
+                <span className="promo-trio-art" aria-hidden="true">🍍</span>
+              </div>
+
+              <div className="promo-trio-card promo-trio-rose">
+                <div className="promo-trio-copy">
+                  <span className="promo-trio-tag">Spesial Akhir Pekan</span>
+                  <h3>Beli 1 Gratis 1</h3>
+                  <p>Untuk kebutuhan dapur</p>
+                  <Link href="/promo" className="promo-trio-btn promo-btn-rose">
+                    Belanja Sekarang
+                  </Link>
+                </div>
+                <span className="promo-trio-art" aria-hidden="true">🛒</span>
+              </div>
             </div>
           </section>
 
