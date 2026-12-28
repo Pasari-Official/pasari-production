@@ -1,19 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Clock3,
-  Leaf,
-  PackageCheck,
-  ShieldCheck,
-  Truck,
-} from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, Truck } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { HeroSlider } from "@/components/HeroSlider";
 import { ProductTile } from "@/components/ProductTile";
-import { PromoSlider } from "@/components/PromoSlider";
 import { SectionTitle } from "@/components/SectionTitle";
 import { getCatalog } from "@/lib/catalog";
 
@@ -21,7 +12,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export const revalidate = 300;
 
 export default async function Home() {
-  const { categories, products } = await getCatalog();
+  const { products } = await getCatalog();
 
   const sayurProducts = products
     .filter((p) => p.category === "Sayur" || p.category.includes("Sayur"))
@@ -52,37 +43,9 @@ export default async function Home() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <div className="home-intro-band home-intro-fresh">
-          <section className="hero container hero-v2 hero-fresh">
-            <div className="hero-content">
-              <h1>
-                Segar Setiap Hari,
-                <br />
-                Untuk <em>Keluarga</em>
-              </h1>
-              <p className="hero-fresh-desc">
-                Dapatkan sayur, buah, daging, dan kebutuhan dapur harian langsung ke rumah Anda
-                dengan pengiriman same-day atau terjadwal.
-              </p>
-              <div className="hero-buttons">
-                <Link className="btn btn-primary" href="/belanja">
-                  Belanja Sekarang <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-            <div className="hero-photo hero-fresh-photo">
-              <Image
-                src="/asset/hero-pasari-bag.webp"
-                alt="Tas belanja PASARI berisi sayur, buah, dan kebutuhan dapur segar"
-                width={1024}
-                height={700}
-                priority
-                sizes="(max-width: 640px) 92vw, 48vw"
-              />
-            </div>
-          </section>
+        <HeroSlider />
 
-          <section className="home-quick-strip container" aria-label="Kategori belanja">
+        <section className="home-quick-strip container" aria-label="Kategori belanja">
             <div className="quick-cat-grid">
               {[
                 { slug: "sayur", label: "Sayur Segar", emoji: "🥬" },
@@ -144,64 +107,6 @@ export default async function Home() {
               </div>
             </div>
           </section>
-
-          <section className="trust-row">
-            <div className="container trust-grid">
-              <div>
-                <ShieldCheck />
-                <span>
-                  <b>Produk pilihan</b>
-                  <small>Dikurasi untuk kualitas</small>
-                </span>
-              </div>
-              <div>
-                <Truck />
-                <span>
-                  <b>Pengiriman fleksibel</b>
-                  <small>Same-day atau terjadwal</small>
-                </span>
-              </div>
-              <div>
-                <Clock3 />
-                <span>
-                  <b>Belanja praktis</b>
-                  <small>Dalam satu tempat</small>
-                </span>
-              </div>
-              <div>
-                <PackageCheck />
-                <span>
-                  <b>Disiapkan dengan rapi</b>
-                  <small>Untuk sampai lebih baik</small>
-                </span>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <section className="section container" id="kategori">
-          <SectionTitle
-            eyebrow="JELAJAHI KEBUTUHANMU"
-            title="Mau belanja apa?"
-            link="/belanja"
-            linkText="Semua kategori"
-          />
-          <div className="category-grid category-grid-v2">
-            {categories.map((c) => (
-              <Link href={`/kategori/${c.slug}`} className="category-card" key={c.slug}>
-                <span>{c.icon}</span>
-                <div>
-                  <b>{c.name}</b>
-                </div>
-                <i>
-                  <ArrowUpRight size={16} />
-                </i>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <PromoSlider />
 
         {sayurProducts.length > 0 && (
           <section className="section section-soft">
