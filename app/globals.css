@@ -1211,3 +1211,50 @@ img{max-width:100%}
 .desktop-cat-foot{margin-top:16px;padding-top:14px;border-top:1px solid #eef2f6}
 .desktop-cat-all{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none}
 .desktop-cat-all:hover{text-decoration:underline}
+
+/* Why Choose PASARI + Newsletter Banner */
+.why-newsletter-section{margin-top:34px;margin-bottom:36px}
+.why-title{margin:0 0 16px;font:800 22px/1.25 'Plus Jakarta Sans',Inter,sans-serif;color:#111827;letter-spacing:-.02em}
+.why-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.why-card{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:14px;background:#fff;border:1px solid #e9efe6;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.why-icon{width:40px;height:40px;border-radius:999px;background:#eef8ea;color:var(--green);display:grid;place-items:center;flex-shrink:0}
+.why-card strong{display:block;font-size:13px;font-weight:700;color:#111827;line-height:1.25}
+.why-card small{display:block;margin-top:2px;font-size:11.5px;color:#64748b;line-height:1.3}
+
+.newsletter-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 30px;border-radius:18px;background:linear-gradient(135deg,#5aa134 0%,#468b24 100%);color:#fff}
+.newsletter-copy h3{margin:0 0 4px;font:800 22px/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:#fff;letter-spacing:-.02em}
+.newsletter-copy p{margin:0;font-size:13.5px;color:rgba(255,255,255,.9);max-width:460px;line-height:1.5}
+.newsletter-form{display:flex;align-items:center;background:#fff;border-radius:12px;padding:4px;width:100%;max-width:420px;box-shadow:0 8px 20px rgba(15,23,42,.12)}
+.newsletter-form input{flex:1;min-width:0;border:0;outline:none;padding:10px 14px;font-size:13.5px;color:#111827;background:transparent}
+.newsletter-form button{border:0;border-radius:9px;padding:10px 20px;background:#2f6b18;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color .15s ease}
+.newsletter-form button:hover{background:#245412}
+.newsletter-done{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:12px 16px;border-radius:12px;font-size:13px;font-weight:600;color:#fff}
+
+@media(max-width:960px){
+  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .newsletter-bar{flex-direction:column;align-items:flex-start;padding:20px}
+  .newsletter-form{max-width:100%}
+}
+@media(max-width:640px){
+  .why-newsletter-section{margin-top:24px;margin-bottom:24px}
+  .why-title{font-size:18px;margin-bottom:12px}
+  .why-grid{grid-template-columns:1fr;gap:8px;margin-bottom:16px}
+  .why-card{padding:12px}
+  .newsletter-bar{padding:18px 16px;border-radius:16px;gap:14px}
+  .newsletter-copy h3{font-size:18px}
+  .newsletter-copy p{font-size:12.5px}
+  .newsletter-form input{padding:9px 10px;font-size:12.5px}
+  .newsletter-form button{padding:9px 14px;font-size:12.5px}
+}
+
+/* Footer App Store & Google Play Badges */
+.pasari-app-download{margin-top:16px}
+.pasari-app-label{display:block;font-size:12.5px;font-weight:700;color:#111827;margin-bottom:8px}
+.pasari-app-badges{display:flex;flex-direction:column;gap:8px;max-width:176px}
+.pasari-store-badge{display:inline-flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.pasari-store-badge:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.12)}
+.pasari-store-badge span{display:flex;flex-direction:column;line-height:1.1}
+.pasari-store-badge small{font-size:9px;font-weight:600;letter-spacing:.02em;opacity:.85;margin:0}
+.pasari-store-badge strong{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.pasari-store-badge.is-apple{background:#fff;color:#111827;border:1px solid #d1d5db}
+.pasari-store-badge.is-google{background:#111827;color:#fff;border:1px solid #111827}

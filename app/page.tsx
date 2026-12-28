@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Leaf, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Headphones, Leaf, RefreshCw, Tag, Truck } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeroSlider } from "@/components/HeroSlider";
@@ -188,22 +188,32 @@ export default async function Home() {
         )}
 
         <section className="section container" id="tentang">
-          <SectionTitle eyebrow="KENAPA PASARI" title="Belanja yang terasa lebih dekat" />
+          <SectionTitle eyebrow="KENAPA MEMILIH PASARI?" title="Belanja segar, hemat, dan terpercaya" />
           <div className="benefit-grid">
             <article>
-              <Leaf />
-              <b>Pilihan yang diperhatikan</b>
-              <p>Produk disajikan dengan informasi yang jelas agar kamu lebih nyaman memilih.</p>
-            </article>
-            <article>
               <Truck />
-              <b>Pengiriman lebih fleksibel</b>
-              <p>Pilih pengiriman hari yang sama atau jadwalkan sesuai ketersediaan.</p>
+              <b>Pengiriman Cepat</b>
+              <p>Same-day &amp; terjadwal langsung ke alamat Anda.</p>
             </article>
             <article>
-              <ShieldCheck />
-              <b>Pengalaman yang sederhana</b>
-              <p>Temukan kebutuhan, atur pesanan, dan lanjutkan checkout dengan aman.</p>
+              <Leaf />
+              <b>Produk Segar &amp; Berkualitas</b>
+              <p>Dipilih langsung dengan teliti setiap hari.</p>
+            </article>
+            <article>
+              <Tag />
+              <b>Harga Terbaik Terjamin</b>
+              <p>Harga transparan dan hemat setiap hari.</p>
+            </article>
+            <article>
+              <RefreshCw />
+              <b>Garansi Pengembalian</b>
+              <p>Proses klaim dan pengembalian mudah tanpa ribet.</p>
+            </article>
+            <article>
+              <Headphones />
+              <b>Dukungan Pelanggan 24/7</b>
+              <p>Tim kami siap membantu kebutuhan belanja Anda.</p>
             </article>
           </div>
         </section>
@@ -218,9 +228,14 @@ export default async function Home() {
                 Business.
               </p>
             </div>
-            <Link className="btn btn-primary" href="/bantuan">
+            <a
+              className="btn btn-primary"
+              href="https://wa.me/6282299666540?text=Halo%20PASARI%2C%20saya%20ingin%20konsultasi%20belanja%20untuk%20keperluan%20bisnis%20saya."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Hubungi PASARI <ArrowRight size={16} />
-            </Link>
+            </a>
           </div>
         </section>
       </main>
