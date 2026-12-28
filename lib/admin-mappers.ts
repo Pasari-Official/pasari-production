@@ -24,7 +24,7 @@ export const mapCustomer = (r: CustomerRow): AdminCustomer => ({ name: r.name, c
 
 const periodOf = (from: string | null, to: string | null, basis: string) => {
   if (!from && !to) return basis.toLowerCase().includes("kontrak") ? "Sesuai kontrak" : "Tanpa batas";
-  const f = (d: string) => `${d.slice(8, 10)} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+  const f = (d: string | Date) => { const s = d instanceof Date ? d.toISOString() : String(d ?? ""); return `${s.slice(8, 10)} ${MONTHS[Number(s.slice(5, 7)) - 1]} ${s.slice(0, 4)}`; };
   return `${from ? f(from) : "…"} – ${to ? f(to) : "…"}`;
 };
 export type PriceRuleRow = { name: string; segment: string; basis: string; priority: number; valid_from: string | null; valid_to: string | null; status: string };
