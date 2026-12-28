@@ -46,6 +46,7 @@ export function SiteHeader() {
   const [locOpen, setLocOpen] = useState(false);
   const [locationLabel, setLocationLabel] = useState("");
   const [customerName, setCustomerName] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const catRef = useRef<HTMLDivElement>(null);
   const desktopSearchRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
@@ -58,6 +59,26 @@ export function SiteHeader() {
     sync();
     window.addEventListener(DELIVERY_LOCATION_EVENT, sync);
     return () => window.removeEventListener(DELIVERY_LOCATION_EVENT, sync);
+  }, []);
+
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled((prev) => {
+          if (!prev && y > 72) return true;
+          if (prev && y < 16) return false;
+          return prev;
+        });
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -157,7 +178,9 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className={`site-header${isProductPage ? " is-pdp-header" : ""}`}>
+      <header
+        className={`site-header${isProductPage ? " is-pdp-header" : ""}${scrolled ? " is-scrolled" : ""}`}
+      >
         <div className="nav-wrap">
           {isProductPage && (
             <button

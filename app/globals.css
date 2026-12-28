@@ -1110,3 +1110,15 @@ img{max-width:100%}
   .biz-mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;color:#5f6d61}
   .biz-mobile-nav a.is-active{color:var(--forest);font-weight:800}
 }
+
+/* Mobile scroll: hide top masthead row (logo, location, CS), keep search & categories sticky */
+@media(max-width:640px){
+  .site-header .nav-wrap{transition:height .18s ease,opacity .15s ease}
+  .site-header.is-scrolled .nav-wrap{height:0;overflow:hidden;opacity:0;pointer-events:none}
+  .site-header.is-scrolled .mobile-top-controls{padding-top:10px}
+}
+
+/* Mobile product rail: exactly 2 full cards per view, still horizontally swipeable */
+@media(max-width:640px){
+  .home-product-rail .product-card-zero{flex:0 0 calc((100% - 10px) / 2)}
+}
