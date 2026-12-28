@@ -25,13 +25,29 @@ export const revalidate = 300;
 export default async function Home() {
   const { categories, products } = await getCatalog();
 
-  const sayurProducts = products.filter((p) => p.category === "Sayur").slice(0, 8);
-  const buahProducts = products.filter((p) => p.category === "Buah").slice(0, 8);
+  const sayurProducts = products
+    .filter((p) => p.category === "Sayur" || p.category.includes("Sayur"))
+    .slice(0, 8);
+  const buahProducts = products
+    .filter((p) => p.category === "Buah" || p.category.includes("Buah"))
+    .slice(0, 8);
   const dagingProducts = products
-    .filter((p) => p.category === "Daging" || p.category === "Protein")
+    .filter(
+      (p) =>
+        p.category === "Daging" ||
+        p.category === "Protein" ||
+        p.category.includes("Daging") ||
+        p.category.includes("Ikan")
+    )
     .slice(0, 8);
   const dapurProducts = products
-    .filter((p) => p.category === "Bumbu" || p.category === "Sembako")
+    .filter(
+      (p) =>
+        p.category === "Bumbu" ||
+        p.category === "Sembako" ||
+        p.category.includes("Sembako") ||
+        p.category.includes("Telur")
+    )
     .slice(0, 8);
 
   return (
