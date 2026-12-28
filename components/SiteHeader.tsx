@@ -351,17 +351,40 @@ export function SiteHeader() {
                 </button>
                 {catOpen && (
                   <div className="desktop-cat-menu" role="menu">
-                    {categories.map((c) => (
-                      <Link
-                        key={c.slug}
-                        href={`/kategori/${c.slug}`}
-                        role="menuitem"
+                    <div className="desktop-cat-head">
+                      <strong>Mau belanja apa?</strong>
+                      <button
+                        type="button"
+                        className="desktop-cat-close"
+                        aria-label="Tutup menu kategori"
                         onClick={() => setCatOpen(false)}
                       >
-                        <span>{c.icon}</span>
-                        <span>{c.name}</span>
+                        <X size={18} />
+                      </button>
+                    </div>
+                    <div className="desktop-cat-grid">
+                      {categories.map((c, idx) => (
+                        <Link
+                          key={c.slug}
+                          href={`/kategori/${c.slug}`}
+                          role="menuitem"
+                          className="desktop-cat-item"
+                          onClick={() => setCatOpen(false)}
+                        >
+                          <span className={`desktop-cat-badge tone-${idx % 6}`}>{c.icon}</span>
+                          <span className="desktop-cat-name">{c.name}</span>
+                        </Link>
+                      ))}
+                    </div>
+                    <div className="desktop-cat-foot">
+                      <Link
+                        href="/belanja"
+                        className="desktop-cat-all"
+                        onClick={() => setCatOpen(false)}
+                      >
+                        Semua produk <ArrowRight size={15} />
                       </Link>
-                    ))}
+                    </div>
                   </div>
                 )}
               </div>
